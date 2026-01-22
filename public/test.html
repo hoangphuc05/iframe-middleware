@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iframe Proxy Tester</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .container { display: flex; flex-direction: column; gap: 10px; }
+        input { padding: 8px; width: 300px; }
+        button { padding: 8px; cursor: pointer; }
+        iframe { width: 100%; height: 600px; border: 1px solid #ccc; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Iframe Proxy Tester</h1>
+    <div class="container">
+        <div>
+            <input type="text" id="urlInput" placeholder="Enter URL (e.g., https://www.google.com)" value="https://www.google.com">
+            <button onclick="loadProxy()">Load via Proxy</button>
+        </div>
+        <div id="status"></div>
+    </div>
+    <iframe id="viewer" src=""></iframe>
+
+    <script>
+        function loadProxy() {
+            const url = document.getElementById('urlInput').value;
+            if (!url) {
+                alert('Please enter a URL');
+                return;
+            }
+            const proxyUrl = `/proxy?url=${encodeURIComponent(url)}`;
+            document.getElementById('status').textContent = `Loading: ${proxyUrl}`;
+            document.getElementById('viewer').src = proxyUrl;
+        }
+    </script>
+</body>
+</html>
